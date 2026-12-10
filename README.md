@@ -127,6 +127,30 @@ The install may print `3 userConfig options not yet set`. Those are the optional
 
 The session you are in is listed last, marked `(this session)`.
 
+### Side by side with the chat
+
+By default Claude Code draws the pane above the prompt. To keep it docked
+beside the conversation instead, as a sidebar, switch to the fullscreen
+renderer: type
+
+```
+/tui fullscreen
+```
+
+This restarts Claude Code and resumes your session. To keep the setting, put it
+in `~/.claude/settings.json`:
+
+```json
+{ "tui": "fullscreen" }
+```
+
+or set `CLAUDE_CODE_NO_FLICKER=1` before starting `claude`. `/tui default`
+switches back.
+
+The pane docks only when the terminal is at least 110 columns wide. In a
+narrower terminal it still opens above the prompt. Docked, it takes up to 45%
+of the width; drag its edge to resize it.
+
 ### What "Jump" does
 
 | Where the other session runs | What happens |
